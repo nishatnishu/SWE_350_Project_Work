@@ -566,17 +566,31 @@
 
         createFloatingShapes();
 
-        function handleLogin(event) {
-            event.preventDefault();
-            
-            const role = document.getElementById('roleSelect').value;
-            
-            alert(`Logging in as ${role}...`);
-            
-            // Redirect based on role
-            // window.location.href = `${role}-dashboard.html`;
-        }
-
+       function handleLogin(event) {
+    event.preventDefault();
+    
+    const role = document.getElementById('roleSelect').value;
+    const idEmail = document.querySelector('input[type="text"]').value;
+    const password = document.getElementById('passwordInput').value;
+    
+    // Basic validation
+    if (!role || !idEmail || !password) {
+        alert('Please fill in all fields');
+        return;
+    }
+    
+    // For demo purposes - in real app, you would validate credentials with backend
+    alert(`Logging in as ${role}...`);
+    
+    // Redirect based on role
+    if (role === 'student') {
+        window.location.href = 'student/dashboard.html';
+    } else if (role === 'teacher') {
+        window.location.href = 'teacher/dashboard.html'; // You'll need to create this
+    } else if (role === 'admin') {
+        window.location.href = 'admin/dashboard.html'; // You'll need to create this
+    }
+}
         document.addEventListener('keypress', function(event) {
             if (event.key === 'Enter') {
                 const form = document.querySelector('form');
